@@ -3,170 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Для самой родной 🌹</title>
+  <title>FM 00:00 — Для тебя</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Атмосферный фон -->
-  <div class="aurora">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <div class="grain"></div>
-  <div id="petals-container"></div>
+  <div class="noise"></div>
+  <div class="vignette"></div>
 
-  <!-- Экран-заставка (Письмо) -->
-  <div id="intro-screen" class="intro-screen">
-    <div class="intro-card">
-      <div class="wax-seal">🌹</div>
-      <p class="intro-sub">тебе небольшое письмо</p>
-      <h1 class="intro-title">Открой, когда<br>будешь готова</h1>
-      <button id="open-letter-btn" class="open-btn">
-        Открыть с любовью ✨
-      </button>
+  <!-- Верхний бар-навигация -->
+  <header class="topbar">
+    <div class="freq">
+      <span class="live-dot"></span>
+      <span>REC ● 00:00 FM</span>
     </div>
-  </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-target="slide-player">01</button>
+      <button class="tab" data-target="slide-lyrics">02</button>
+      <button class="tab" data-target="slide-breath">03</button>
+      <button class="tab" data-target="slide-scratch">04</button>
+    </nav>
+  </header>
 
-  <main class="container">
-    <!-- Главный экран -->
-    <header class="hero reveal">
-      <div class="rose-badge">
-        <span class="rose-icon">🌹</span>
-        <span class="pulse-ring"></span>
-        <span class="pulse-ring delay"></span>
-      </div>
-      <p class="subtitle">послушай и улыбнись</p>
-      <h1 class="title">Выздоравливай,<br><span>моя любовь</span></h1>
-      <p class="lead">
-        Мне так грустно, что тебе сейчас плохо, но я мысленно всегда рядом.
-        Держу твою руку, укрываю тёплым одеялом и очень жду, когда ты снова засияешь.
-      </p>
-    </header>
+  <main class="stage">
+    <!-- 01: ВИНИЛ И ПЛЕЕР -->
+    <section class="slide active" id="slide-player">
+      <p class="eyebrow">личная частота · только для тебя</p>
+      <h1 class="headline">Пока ты болеешь,<br><em>эта ночь играет для тебя.</em></h1>
 
-    <!-- Плеер -->
-    <section class="card player-card reveal" id="player-card">
-      <div class="track-header">
-        <div class="track-cover">
-          <span>🌹</span>
-          <div class="cover-glow"></div>
+      <div class="turntable" id="turntable">
+        <div class="vinyl" id="vinyl">
+          <div class="grooves"></div>
+          <div class="label">
+            <span class="label-top">H&amp;N</span>
+            <span class="label-dot"></span>
+            <span class="label-bottom">2026</span>
+          </div>
         </div>
-        <div class="track-meta">
-          <h2>Наша песня</h2>
-          <p>HammAli &amp; Navai — Подарю его тебе</p>
-        </div>
-        <div class="equalizer" id="equalizer" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
+        <div class="tonearm" id="tonearm"></div>
       </div>
 
-      <!-- Поддерживает и mp3, и m4a -->
       <audio id="audio" preload="metadata">
         <source src="song.mp3" type="audio/mpeg">
-        <source src="song.mp3" type="audio/mp4">
+        <source src="song.m4a" type="audio/mp4">
       </audio>
 
-      <div class="progress-wrap" id="progress-wrap">
-        <div class="progress-bar" id="progress-bar">
-          <span class="progress-thumb"></span>
+      <div class="track-line">
+        <div>
+          <div class="track-name">Подарю его тебе</div>
+          <div class="track-artist">HammAli &amp; Navai</div>
+        </div>
+        <div class="time-mono">
+          <span id="cur-time">00:00</span> / <span id="dur-time">03:04</span>
         </div>
       </div>
-      <div class="time-row">
-        <span id="current-time">0:00</span>
-        <span id="duration">3:04</span>
+
+      <div class="scrubber" id="scrubber">
+        <div class="scrubber-fill" id="scrubber-fill"></div>
       </div>
 
-      <div class="controls">
-        <button id="prev-btn" class="icon-btn" aria-label="Назад 10 секунд">−10</button>
-        <button id="play-btn" class="play-btn" aria-label="Воспроизвести или пауза">▶</button>
-        <button id="next-btn" class="icon-btn" aria-label="Вперёд 10 секунд">+10</button>
+      <div class="player-actions">
+        <button id="rewind-btn" class="ctrl-ghost">−10с</button>
+        <button id="play-btn" class="ctrl-main">ВКЛЮЧИТЬ</button>
+        <button id="forward-btn" class="ctrl-ghost">+10с</button>
       </div>
 
-      <p class="audio-hint" id="audio-hint"></p>
+      <p class="audio-error" id="audio-error"></p>
     </section>
 
-    <!-- Строки из песни -->
-    <section class="card lyrics-card reveal">
-      <span class="section-tag">строки для тебя</span>
-      <div class="lyrics">
-        <p class="lyric-line">«Я низко опускал руки, но ты крепко держала ладони,</p>
-        <p class="lyric-line">Твоя вера спасала меня, да, руки я заново поднял...»</p>
-        <div class="divider"><span>✦</span></div>
-        <p class="lyric-line accent-line">«Мир против был, ты была со мной —</p>
-        <p class="lyric-line accent-line">Теперь мир мой подарю тебе.»</p>
-        <div class="divider"><span>✦</span></div>
-        <p class="lyric-line">«Между нами города и долгий путь,</p>
-        <p class="lyric-line">Но я слышу голос твой — и я бегу...»</p>
-      </div>
-    </section>
-
-    <!-- За что я тебя люблю (карточки-переключатели) -->
-    <section class="card reasons-card reveal">
-      <span class="section-tag">за что я тебя люблю</span>
-      <div class="reason-box">
-        <p id="reason-number" class="reason-number">01 / 05</p>
-        <p id="reason-text" class="reason-text">
-          За твою улыбку, после которой любой тяжёлый день становится светлее.
+    <!-- 02: КИНОСУБТИТРЫ (ТЕКСТ) -->
+    <section class="slide" id="slide-lyrics">
+      <p class="eyebrow">02 / субтитры · нажми на экран</p>
+      <div class="cinema-frame" id="lyric-tap-zone">
+        <p class="cinema-index" id="lyric-index">1 / 4</p>
+        <blockquote class="cinema-text" id="lyric-text">
+          «Я низко опускал руки,<br>но ты крепко держала ладони.»
+        </blockquote>
+        <p class="cinema-note" id="lyric-note">
+          даже когда тебе сейчас тяжело — теперь я держу тебя.
         </p>
-      </div>
-      <div class="reason-actions">
-        <button id="next-reason-btn" class="soft-btn">Следующая причина →</button>
+        <span class="tap-hint">нажми, чтобы переключить →</span>
       </div>
     </section>
 
-    <!-- Интерактивная аптечка -->
-    <section class="card support-card reveal">
-      <span class="section-tag">маленькая аптечка</span>
-      <p id="support-text" class="support-text">
-        Нажми, когда захочется немного тепла, нежности и крепких обнимашек.
+    <!-- 03: ДЫХАНИЕ И ТЕПЛО -->
+    <section class="slide" id="slide-breath">
+      <p class="eyebrow">03 / выдохни напряжение</p>
+      <h2 class="sub-headline">Побудь здесь минуту</h2>
+
+      <div class="breath-stage">
+        <div class="breath-ring" id="breath-ring">
+          <span id="breath-label">НАЖМИ</span>
+        </div>
+      </div>
+
+      <p class="breath-desc" id="breath-desc">
+        Если знобит или болит голова — просто дыши вместе с кругом. Вдох, пауза, медленный выдох.
       </p>
-      <button id="hug-btn" class="hug-btn">Получить обнимашки 🤍</button>
-      <p class="hug-counter">Обнимашек отправлено: <span id="hug-count">0</span></p>
+
+      <button id="breath-btn" class="ctrl-main small">НАЧАТЬ</button>
     </section>
 
-    <!-- Чек-лист заботы -->
-    <section class="card care-card reveal">
-      <span class="section-tag">обещай мне сегодня</span>
-      <ul class="care-list" id="care-list">
-        <li>
-          <label>
-            <input type="checkbox" data-id="tea">
-            <span class="custom-check"></span>
-            <span class="care-text">Попить тёплый чай с мёдом или лимоном</span>
-          </label>
-        </li>
-        <li>
-          <label>
-            <input type="checkbox" data-id="meds">
-            <span class="custom-check"></span>
-            <span class="care-text">Не забыть про лекарства и отдых</span>
-          </label>
-        </li>
-        <li>
-          <label>
-            <input type="checkbox" data-id="sleep">
-            <span class="custom-check"></span>
-            <span class="care-text">Побольше спать и не перегружать себя</span>
-          </label>
-        </li>
-        <li>
-          <label>
-            <input type="checkbox" data-id="love">
-            <span class="custom-check"></span>
-            <span class="care-text">Помнить, как сильно я тебя люблю</span>
-          </label>
-        </li>
-      </ul>
-    </section>
+    <!-- 04: СЕКРЕТНЫЙ КУПОН (SCRATCH) -->
+    <section class="slide" id="slide-scratch">
+      <p class="eyebrow">04 / сотри пальцем</p>
+      <h2 class="sub-headline">Секрет на день выздоровления</h2>
 
-    <footer class="footer reveal">
-      <p class="footer-quote">«Скоро всё пройдёт. Я рядом.»</p>
-      <p class="footer-sign">Всегда твой ❤️</p>
-    </footer>
+      <div class="scratch-box">
+        <div class="scratch-secret">
+          <span class="secret-tag">СЕРТИФИКАТ №001</span>
+          <h3>Полный день со мной</h3>
+          <p>
+            Без спешки и дел. Вкусняшки, твой любимый фильм, тёплые объятия и я рядом — только выздоравливай.
+          </p>
+          <span class="secret-sign">подтверждено ❤️</span>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+
+      <p class="scratch-hint">проведи пальцем по серому полю выше</p>
+    </section>
   </main>
+
+  <!-- Нижний переключатель -->
+  <footer class="bottom-nav">
+    <button id="prev-slide" class="nav-arrow">←</button>
+    <span id="slide-caption" class="nav-caption">01 / ВИНИЛ</span>
+    <button id="next-slide" class="nav-arrow">→</button>
+  </footer>
 
   <script src="script.js"></script>
 </body>
